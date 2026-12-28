@@ -1,8 +1,21 @@
+<div align="center">
+
 # Paw Feast
 
-A casual arcade game made with Flutter: move your cat, catch the falling food, and dodge the trash.
+**Catch the food, dodge the trash, and keep your cat happy.**
 
-Built with [FlutLab](https://flutlab.io), the online Flutter IDE.
+A casual arcade game made with Flutter.
+
+![Flutter](https://img.shields.io/badge/Flutter-3-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-3-0175C2?logo=dart&logoColor=white)
+![Made with FlutLab](https://img.shields.io/badge/Made%20with-FlutLab-7B3FE4)
+
+<img src="docs/images/main-menu.jpg" alt="Main menu with an orange cat in a food bowl" width="23%">
+<img src="docs/images/choose-mode.jpg" alt="Mode selection with Campaign and Endless" width="23%">
+<img src="docs/images/campaign.jpg" alt="Campaign map with nine stages" width="23%">
+<img src="docs/images/treat-rain.jpg" alt="Endless mode during Treat Rain" width="23%">
+
+</div>
 
 ## How to play
 
@@ -14,8 +27,14 @@ Built with [FlutLab](https://flutlab.io), the online Flutter IDE.
 
 | Mode | HP | Goal |
 | --- | --- | --- |
-| Campaign | 3 | Reach the target score in each of the 9 stages. Remaining HP decides how many stars you earn, and the first clear of each stage pays coins. |
-| Endless | 5 | Chase the highest score while the food falls faster and faster. Includes golden food, coin rewards, and Treat Rain, a short burst of extra food with no trash. |
+| **Campaign** | 3 | Reach the target score in each of the 9 stages. Your remaining HP decides how many stars you earn, and clearing a stage for the first time pays coins. |
+| **Endless** | 5 | Chase the highest score while the food falls faster and faster. |
+
+Endless also has:
+
+- **Golden food:** worth 100 points instead of 50.
+- **Coin rewards:** 100 coins for every 1,000 points.
+- **Treat Rain:** 8 seconds of extra food with no new trash, triggered every 2,000 points.
 
 ## Cats
 
@@ -31,33 +50,34 @@ Coins unlock new cats in the shop. Each one has its own passive skill.
 
 ## Abilities
 
-Consumable items from the shop. Each lasts 20 seconds.
+Single-use items from the shop. Each lasts 20 seconds.
 
 | | Ability | Price | Effect |
 | :---: | --- | --- | --- |
 | <img src="assets/ability/magnet.png" alt="Magnet" height="60"> | Magnet | 200 | Pulls food toward the cat. |
 | <img src="assets/ability/shield.png" alt="Shield" height="60"> | Shield | 500 | Blocks all damage. |
 
+## How it works
+
+- **No game engine:** the game runs on regular Flutter widgets, with a timer that updates movement and collisions every 30 ms.
+- **Cat skills:** each cat has its own class that reacts to events such as eating food or taking damage, so the game loop does not need a special case for every cat.
+- **Fair collisions:** trash has a smaller hit area than food, which makes near misses more forgiving.
+- **Audio:** music and sound effects use [`audioplayers`](https://pub.dev/packages/audioplayers), the only package added on top of Flutter.
+
 ## Running the project
 
-### On FlutLab
-
-Import the project into [FlutLab](https://flutlab.io) and run it from the browser. See the [FlutLab docs](https://flutlab.io/docs) for help.
-
-### Locally
-
-Requires the [Flutter SDK](https://docs.flutter.dev/get-started) with Dart 3.
+You need the [Flutter SDK](https://docs.flutter.dev/get-started) with Dart 3.
 
 ```bash
+git clone https://github.com/Farel028/pawfeast.git
+cd pawfeast
 flutter pub get
 flutter run
 ```
 
-To run it in Chrome:
+To play in the browser, use `flutter run -d chrome`.
 
-```bash
-flutter run -d chrome
-```
+You can also import the project into [FlutLab](https://flutlab.io), the online Flutter IDE it was built with, and run it there.
 
 ## Project structure
 
@@ -70,9 +90,10 @@ lib/
 ├── audio/                # Music and sound effects
 ├── game/                 # Food, stages, shop data, and passive skills
 └── widgets/              # Buttons, bars, and popups
+docs/images/              # README screenshots
 assets/                   # Sprites, backgrounds, audio, and fonts
 ```
 
-## Notes
+## Limitations
 
-- Coins, unlocked cats, stage progress, and high scores are kept in memory, so they reset when the app restarts.
+Progress is kept in memory, so coins, unlocked cats, stage progress, and high scores reset when the app restarts.
